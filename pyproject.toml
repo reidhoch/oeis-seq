@@ -76,15 +76,16 @@ unused-ignore-comment = "error"
 [dependency-groups]
 dev = [
     "hypothesis>=6.168,<7",
-    "ipykernel>=7.3,<8",
-    "matplotlib>=3.10,<4",
-    "pandas>=2.3,<3",
+    # The notebook stack depends on Pillow 13 for security; Pillow 13 dropped Python 3.10.
+    "ipykernel>=7.3,<8 ; python_version >= '3.11'",
+    "matplotlib>=3.10,<4 ; python_version >= '3.11'",
+    "pandas>=2.3,<3 ; python_version >= '3.11'",
     "pre-commit>=4.6,<5",
     "pytest>=9.1,<10",
     "pytest-cov>=7.1,<8",
     "pytest-xdist[psutil]>=3.8,<4",
     "ruff>=0.17.6,<0.18",
-    "seaborn>=0.13,<0.14",
+    "seaborn>=0.13,<0.14 ; python_version >= '3.11'",
     "shed>=2025.6,<2026",
     "tox>=4.60,<5",
     "tox-uv>=1.36.1",
