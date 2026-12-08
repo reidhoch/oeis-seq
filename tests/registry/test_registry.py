@@ -1,4 +1,4 @@
-# flake8: noqa
+# ruff: noqa
 from collections.abc import Iterable
 from typing import Callable
 

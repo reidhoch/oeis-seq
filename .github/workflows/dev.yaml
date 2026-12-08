@@ -10,8 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
-        poetry-version: ["1.8.4"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@b09bb98e06d4d774595224525879c09bc6e98c40 # v2.20.1
@@ -19,25 +18,24 @@ jobs:
           egress-policy: audit
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - name: Set up uv and Python ${{ matrix.python-version }}
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
+          version: "0.13.13"
           python-version: ${{ matrix.python-version }}
-      - name: Install Poetry
-        uses: abatilo/actions-poetry@3765cf608f2d4a72178a9fc5b918668e542b89b1 # v4.0.0
-        with:
-          poetry-version: ${{ matrix.poetry-version }}
-      - name: Set up Poetry virtual environment
-        run: poetry env use python${{ matrix.python-version }}
+          enable-cache: true
+          require-checksums: true
       - name: Install project dependencies
-        run: poetry install
-      - name: Run black
-        run: poetry run black --check oeis tests
-      - name: Run flake8
-        run: poetry run flake8 --count oeis tests
-      - name: Run tests with Poetry
+        run: uv sync --locked --group dev
+      - name: Run Ruff lint
+        run: uv run --locked --group dev ruff check oeis tests
+      - name: Check Ruff formatting
+        run: uv run --locked --group dev ruff format --check oeis tests
+      - name: Run ty
+        run: uv run --locked --group dev ty check oeis tests
+      - name: Run tests
         run: |
-          poetry run pytest --junit-xml=junit/test-results-${{ matrix.python-version }}.xml --cov=oeis --cov-branch --cov-report=xml -n auto
+          uv run --locked --group dev pytest --junit-xml=junit/test-results-${{ matrix.python-version }}.xml --cov=oeis --cov-branch --cov-report=xml -n auto
       - name: Upload pytest test results
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

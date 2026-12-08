@@ -1,4 +1,4 @@
-# flake8: noqa
+# ruff: noqa
 from math import gcd
 
 from hypothesis import given
