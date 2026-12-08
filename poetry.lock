@@ -1045,14 +1045,14 @@ flake8-plugin-utils = ">=1.0,<2.0"
 
 [[package]]
 name = "flake8-secure-coding-standard"
-version = "1.4.1"
+version = "1.5.2"
 description = "Flake8 plugin adding some checks to make Python code adhere to more secure coding standard"
 optional = false
-python-versions = ">=3.8"
+python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "flake8-secure-coding-standard-1.4.1.tar.gz", hash = "sha256:75590fba3af46028a908bad7c11e789b6c1bf78805be54f92229d3c490009bf2"},
-    {file = "flake8_secure_coding_standard-1.4.1-py2.py3-none-any.whl", hash = "sha256:65b06d6935e19c22ec457b2f9c805f083969bd33cefdbcdceee8d41abb761695"},
+    {file = "flake8_secure_coding_standard-1.5.2-py3-none-any.whl", hash = "sha256:1b72f323d00446368b16d4d732aa9e73125d213689d61a47f7537002230a977f"},
+    {file = "flake8_secure_coding_standard-1.5.2.tar.gz", hash = "sha256:4e08855e8f55f925813c3fd18f0d5244f66db1c75a844f10a7826c1219c0af69"},
 ]
 
 [package.dependencies]
@@ -3400,4 +3400,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.10"
-content-hash = "5806641ddcec9d57da90ada0f818e7cff3e7b794d744c0f5412470687eda965e"
+content-hash = "ce79056ac9b046c4b9160824a63e8b61c727725699fddbf06195e53d01bff25f"
