@@ -1,4 +1,4 @@
-# flake8: noqa
+# ruff: noqa
 
 from oeis.utils import is_deficient
 

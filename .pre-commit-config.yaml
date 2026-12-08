@@ -19,33 +19,28 @@ repos:
       - id: end-of-file-fixer
       - id: fix-byte-order-marker
       - id: trailing-whitespace
-  - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 26.10.1
-    hooks:
-      - id: black
-  - repo: https://github.com/PyCQA/flake8
-    rev: 7.5.0
-    hooks:
-      - id: flake8
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
-    hooks:
-      - id: mypy
-  - repo: https://github.com/PyCQA/isort
-    rev: 10.0.0b2
-    hooks:
-      - id: isort
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: "v0.17.3"
-    hooks:
-      - id: ruff
-        args: [--no-cache]
   - repo: https://github.com/Zac-HD/shed
     rev: 2025.6.1
     hooks:
       - id: shed
         args: [--refactor, --py310-plus]
         types_or: [python, pyi, markdown, rst]
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: "v0.17.6"
+    hooks:
+      - id: ruff-check
+        args: [--no-cache]
+        types_or: [python, pyi]
+      - id: ruff-format
+        types_or: [python, pyi]
+  - repo: local
+    hooks:
+      - id: ty
+        name: ty check
+        entry: uv run --locked --group dev ty check oeis tests
+        language: system
+        types: [python]
+        pass_filenames: false
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.0
     hooks:

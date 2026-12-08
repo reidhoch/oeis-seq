@@ -1,4 +1,4 @@
-# flake8: noqa
+# ruff: noqa
 from itertools import islice
 
 from hypothesis import given
